@@ -43,3 +43,7 @@ py app.py
 Use parameterized SQL, password hashing, contextual output escaping, server-side authorization on every object, CSRF tokens, secure cookie flags, session rotation, rate limiting, and security tests. `/secure-demo/<id>` demonstrates an ownership check.
 
 This is intentionally insecure educational software, not production code.
+
+
+## Continuous integration
+GitHub Actions runs import and local route smoke checks across Python 3.10–3.13 on pushes and pull requests.
