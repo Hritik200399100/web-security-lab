@@ -1,0 +1,21 @@
+name: Web Security Lab CI
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+  workflow_dispatch:
+jobs:
+  tests:
+    runs-on: ubuntu-latest
+    strategy:
+      matrix:
+        python-version: ["3.10", "3.11", "3.12", "3.13"]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: ${{ matrix.python-version }}
+      - run: pip install -r requirements.txt
+      - run: python -m compileall -q app.py
+      - run: python -c "import app; app.init_db(); c=app.app.test_client(); assert c.get('/').status_code == 200; assert c.get('/login').status_code == 200; assert c.get('/notes/2').status_code in (302, 401); print('smoke tests passed')"
