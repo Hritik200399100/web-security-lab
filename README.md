@@ -9,6 +9,12 @@ A deliberately vulnerable Flask application for learning core web application se
 
 > **Safety first:** This application is intentionally insecure. It is designed for local training only. Never deploy it, expose it through a tunnel or reverse proxy, port-forward it, or test it against systems you do not own or have explicit permission to assess.
 
+## Interface preview
+
+The image below is an illustrative design preview of the lab's learning workspace. It is not a runtime capture. Add genuine browser screenshots from a local lab session as they become available.
+
+![Web Security Lab interface preview](docs/screenshots/lab-interface-preview.svg)
+
 ## Learning objectives
 
 - Understand authentication weaknesses and unsafe SQL query construction.
